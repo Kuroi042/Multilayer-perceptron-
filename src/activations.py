@@ -19,7 +19,7 @@ def softmax(x):
     B = np.sum(A)
     return A/B
 
-y = [100000,1]
+y = [1000, 1001, 1002]
 print(softmax(y))
 # x = 0
 # A = sigmoid(x)
