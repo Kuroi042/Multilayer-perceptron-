@@ -1,5 +1,7 @@
 from fn_split import x_train_, x_valid_, y_train, y_valid
+from activations import sigmoid
 import random
+
 import numpy as np
 rng = np.random.default_rng(seed=42)
 
@@ -22,11 +24,14 @@ class Layer:
         print("weight ", self._weights.shape)
         # x = np.reshape(x, (-1, self.in_features))
         return (x @ self._weights) + self._bias
-
+    def  actv_sigmoid(self,z):
+        A =  sigmoid(z)
+        return A
 
 #30 input feature , 20 neurons
 layer = Layer(30,20) #
 #newshape for 100 input withn 30 feature 
 newshape_input =  rng.standard_normal((100,30))
 # result is the shape of (100 ,30) @ (30,50)
-print(layer.forward(newshape_input).shape) 
+z= layer.forward(newshape_input)
+print(layer.actv_sigmoid(z))
