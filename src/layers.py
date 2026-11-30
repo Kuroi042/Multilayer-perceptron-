@@ -16,11 +16,14 @@ class Layer:
         self._bias  = np.zeros((1,_neurons), dtype=int)
         ## create weight for each feature input in a neuron
         self._weights = rng.standard_normal((in_features,_neurons))*0.01  
+    # accept the input shape of (input, features)
     def forward(self, x):
         print(x.shape)
         print("weight ", self._weights.shape)
         # x = np.reshape(x, (-1, self.in_features))
         return (x @ self._weights) + self._bias
+
+
 #30 input feature , 20 neurons
 layer = Layer(30,20) #
 #newshape for 100 input withn 30 feature 
