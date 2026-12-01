@@ -25,7 +25,13 @@ class Layer:
         Z= (x @ self._weights) + self._bias # the wighted sum !
         A = (self.sigmoid_act(Z))
         return Z , A
-    
+    #
+    def CCEntropy(self, Predicted , Target):
+        loss = Target * np.log(Predicted)
+        loss = -1 * (np.sum(loss, axis=1))      
+        loss =  np.mean(loss)
+
+        
     def sigmoid_act(self,z):
             return sigmoid(z)
     def derived_sigmoid(self, A):
