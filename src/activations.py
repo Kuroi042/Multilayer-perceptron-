@@ -10,7 +10,7 @@ def sigmoid(x):
 
 x= np.array([-2, 0, 2])
 
-def sigmoidprime(x):
+def sigmoid_derivative(x):
     return x*(1-x)
 
 def softmax(x):
@@ -20,7 +20,4 @@ def softmax(x):
     return A/B
 
 y = [1000, 1001, 1002]
-print(softmax(y))
-# x = 0
-# A = sigmoid(x)
-# print(sigmoidprime(A))
+# print(softmax(y))
