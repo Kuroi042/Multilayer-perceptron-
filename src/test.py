@@ -8,6 +8,11 @@
 # Z	(100, 20)
 # A	(100, 20)
 import numpy as np 
+def softmax(x):
+    x= np.array(x)
+    A  =  np.exp(x-np.max(x, axis=1,keepdims=True))
+    B = np.sum(A, axis=1, keepdims=True)
+    return A/B
 
 
 def CCEntropy( Predicted , Target):
@@ -53,3 +58,17 @@ CCEntropy(p, t)
      #   | -0.105 +  0|
      #   | 0  + -0.357|
 #LOSS =  |-0.223 +   0|
+
+# p = np.array([[0.9,0.1],[0.8,0.8]])
+# t = [[1,0],[0,1]]
+# print(CCEntropy(p,t)) == 0.1642 == > explain the average cce loss for 2 sample 
+## means the model average loss across those sample is ~0.1643
+
+# rngit ag = np.random.default_rng(seed=42)
+
+#softmax ::
+# mash =  rng.standard_normal((100,2))
+# S = softmax(mash)
+# print(S.shape)
+# s = np.sum(S, axis=1)
+# print(s)

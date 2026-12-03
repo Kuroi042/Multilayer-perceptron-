@@ -1,5 +1,5 @@
 from fn_split import x_train_, x_valid_, y_train, y_valid
-from activations import sigmoid ,sigmoid_derivative
+from activations import sigmoid ,sigmoid_derivative ,softmax
 import random
 
 import numpy as np
@@ -48,10 +48,14 @@ layer0 = Layer(30,20)
 
 newshape_input =  rng.standard_normal((100,30))
 # print(newshape_input.shape)
+#remmebre Z  = is the sigmoid output of AA 
 Z , A= layer0.forward(newshape_input)
-
+print(A.shape)
+print(f"z  = {Z}")
 D = (layer0.derived_sigmoid(A))
-print("derivedshape" ,D.shape)
+print(D.shape)
+S =  softmax(D)
+# print("derivedshape" ,D.shape)
 # print("sss", Z.shape)
 # layer1 = Layer(20,10)
 # Z1 , A1= layer1.forward(A)
