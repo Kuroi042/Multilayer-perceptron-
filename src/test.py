@@ -1,3 +1,7 @@
+#newshape_input =  rng.standard_normal((100,30))100sample rows , 30 number feature cols 
+# newshape_input =  rng.standard_normal((100,30))
+# z = xw+b
+# in matmul we use (100*30) * (30*20) 
 # Variable	Expected shape
 # X	(100, 30)
 # W	(30, 20)

@@ -31,6 +31,7 @@ class Layer:
         # Target    = [1, 0]
         # Predicted = [0.9, 0.1]
         # [1,0]*[log(0.9),log(0.1)] = [log(0.9),0 ]
+        #see test.py 
         loss = Target * np.log(save)
         loss = -1 * (np.sum(loss, axis=1))      
         loss =  np.mean(loss)
@@ -42,15 +43,20 @@ class Layer:
          return sigmoid_derivative(A)
 
 layer0 = Layer(30,20)
+#newshape_input =  rng.standard_normal((100,30))100sample rows , 30 number feature cols 
+# newshape_input =  rng.standard_normal((100,30))
+
 newshape_input =  rng.standard_normal((100,30))
-print(newshape_input.shape)
+# print(newshape_input.shape)
 Z , A= layer0.forward(newshape_input)
 
-print("sss", Z.shape)
-layer1 = Layer(20,10)
-Z1 , A1= layer1.forward(A)
-layer2 = Layer(10,2)  
-Z2 , A2= layer2.forward(A1)
+D = (layer0.derived_sigmoid(A))
+print("derivedshape" ,D.shape)
+# print("sss", Z.shape)
+# layer1 = Layer(20,10)
+# Z1 , A1= layer1.forward(A)
+# layer2 = Layer(10,2)  
+# Z2 , A2= layer2.forward(A1)
 
 # Layer	Input shape	Weight shape	Output shape
 # Layer 0	(100, 30)	(30, 20)	(100, 20)
