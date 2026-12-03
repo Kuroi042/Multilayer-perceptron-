@@ -27,11 +27,15 @@ class Layer:
         return Z , A
     #
     def CCEntropy(self, Predicted , Target):
-        loss = Target * np.log(Predicted)
+        save = np.clip(Predicted, 0.0000001, 1) #prevent calculating log(0)
+        # Target    = [1, 0]
+        # Predicted = [0.9, 0.1]
+        # [1,0]*[log(0.9),log(0.1)] = [log(0.9),0 ]
+        loss = Target * np.log(save)
         loss = -1 * (np.sum(loss, axis=1))      
         loss =  np.mean(loss)
-
-        
+        return loss
+            
     def sigmoid_act(self,z):
             return sigmoid(z)
     def derived_sigmoid(self, A):
