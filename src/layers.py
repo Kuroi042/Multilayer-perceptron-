@@ -12,9 +12,10 @@ rng = np.random.default_rng(seed=42)
 # we should use layer(50,30) , then use (100,50) in forwad function !!
 class Layer:
     #input is the number of features
-    def __init__(self, in_features, _neurons):
+    def __init__(self, in_features, _neurons, activation =  "sigmoid" ):
         self.in_features = in_features
         self._neurons = _neurons
+        self.activation = activation
         self._bias  = np.zeros((1,_neurons), dtype=float)
         ## create weight for each feature input in a neuron
         self._weights = rng.standard_normal((in_features,_neurons))*0.01  #(number if input , Nueurons) 
