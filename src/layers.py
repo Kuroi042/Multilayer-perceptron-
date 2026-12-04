@@ -22,11 +22,11 @@ class Layer:
     # accept the input shape of (input, features)
     def forward(self, x):
         # print(x.shape)
-        print("weight ", self._weights.shape)
+        # print("weight ", self._weights.shape)
         Z= (x @ self._weights) + self._bias # the wighted sum !
-        A = (self.sigmoid_act(Z))
+        A = (self.sigmoid_act(Z)) if self.activation == "sigmoid" else softmax(Z)
         return Z , A
-    #
+
     def CCEntropy(self, Predicted , Target):
         save = np.clip(Predicted, 0.0000001, 1) #prevent calculating log(0)
         # Target    = [1, 0]
@@ -51,11 +51,17 @@ newshape_input =  rng.standard_normal((100,30))
 # print(newshape_input.shape)
 #remmebre Z  = is the sigmoid output of AA 
 Z , A= layer0.forward(newshape_input)
-print(A.shape)
-print(f"z  = {Z}")
-D = (layer0.derived_sigmoid(A))
-print(D.shape)
-S =  softmax(D)
+print(f"A0 {A.shape} , z: {Z.shape}")
+
+layer1 = Layer(20,10)
+Z , A= layer1.forward(A) #use A output as input in te net forwad because is the 
+####new input 
+print(f"A1 {A.shape} , z: {Z.shape}")
+
+layer2 = Layer(10,2,activation="softmax")
+Z , A= layer2.forward(A)
+print(f"A2 {A.shape} , z: {Z.shape}")
+print(A)
 # print("derivedshape" ,D.shape)
 # print("sss", Z.shape)
 # layer1 = Layer(20,10)
