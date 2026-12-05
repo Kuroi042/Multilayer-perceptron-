@@ -33,6 +33,7 @@ class Layer:
         # Predicted = [0.9, 0.1]
         # [1,0]*[log(0.9),log(0.1)] = [log(0.9),0 ]
         #see test.py 
+        Target = np.eye(2)[Target]
         loss = Target * np.log(save)
         loss = -1 * (np.sum(loss, axis=1))      
         loss =  np.mean(loss)
@@ -43,31 +44,40 @@ class Layer:
     def derived_sigmoid(self, A):
          return sigmoid_derivative(A)
 
-layer0 = Layer(30,20)
+layer0 = Layer(23,20)
 #newshape_input =  rng.standard_normal((100,30))100sample rows , 30 number feature cols 
 # newshape_input =  rng.standard_normal((100,30))
 
 newshape_input =  rng.standard_normal((100,30))
 # print(newshape_input.shape)
 #remmebre Z  = is the sigmoid output of AA 
-Z , A= layer0.forward(newshape_input)
+Z , A= layer0.forward(x_train_)
 print(f"A0 {A.shape} , z: {Z.shape}")
 
 layer1 = Layer(20,10)
-Z , A= layer1.forward(A) #use A output as input in te net forwad because is the 
+Z , A1= layer1.forward(A) #use A output as input in te net forwad because is the 
 ####new input 
-print(f"A1 {A.shape} , z: {Z.shape}")
+print(f"A1 {A1.shape} , z: {Z.shape}")
 
 layer2 = Layer(10,2,activation="softmax")
-Z , A= layer2.forward(A)
-print(f"A2 {A.shape} , z: {Z.shape}")
-print(A)
-# print("derivedshape" ,D.shape)
-# print("sss", Z.shape)
-# layer1 = Layer(20,10)
-# Z1 , A1= layer1.forward(A)
-# layer2 = Layer(10,2)  
-# Z2 , A2= layer2.forward(A1)
+Z , A2= layer2.forward(A1)
+# print(f"A2 {A.shape} , z: {Z.shape}")
+Target = np.eye(2)[y_train]
+
+print(y_train.shape)
+print(f"A1 shape {A1.shape}")
+print(f"Target shape {Target.shape}")
+L =layer2.CCEntropy(A2,y_train)
+print(f"L: {L}")
+dz2 = (A2-Target)/455 ##A-Traget/455 its  === Dz2  --> the The output error:
+print(f"dz2 shape {dz2.shape}")
+print(f"AT {A1.transpose().shape}")
+Dw2 = A1.transpose() @ dz2 # AT1 @ Dz2--->The weight gradient
+print(f"Dw2 {Dw2.shape}")
+# A1 → (455, 10)
+# A2 → (455, 2)
+# dz2 → (455, 2)
+# dW2 → (10, 2)
 
 # Layer	Input shape	Weight shape	Output shape
 # Layer 0	(100, 30)	(30, 20)	(100, 20)

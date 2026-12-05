@@ -64,11 +64,29 @@ CCEntropy(p, t)
 # print(CCEntropy(p,t)) == 0.1642 == > explain the average cce loss for 2 sample 
 ## means the model average loss across those sample is ~0.1643
 
-# rngit ag = np.random.default_rng(seed=42)
-
+# rngit ag = np.random.default_rng(seed=42A
 #softmax ::
 # mash =  rng.standard_normal((100,2))
 # S = softmax(mash)
 # print(S.shape)
 # s = np.sum(S, axis=1)
 # print(s)
+
+
+
+# Xtrain(455,23)->L0->L1->L2->softmax->CCE
+
+# after using the dataset input features and use the hidden layer and setting softmax as the final layer
+#now we need to test cce to get the loss and correct the weight afterward 
+#  here we use the A as predicted input , rememeber that A is the sigmoid output of the last hidden layer
+# then we use y_train as Target inside the CCE , 
+##first remarque Target shape (445,) doesnt fit the cce function , so we use np.eye(2)[oldtarget]
+# we get (445,2) , were good now , to calculate the loss , booom loss ==0.6956292393708954 
+#here the loss tells us how wrong the model prediction are , then we use gredient to determine 
+#how to adjust the weights to reduce that loss Wnew =  Wold - (LR*Gredient) 
+### Biig But | we need to get the average loss for all the samples, so we use 
+# W_new =  W_old -  lr * gredient
+#  bit not any gredient we use the Batch Gradient Descent for all samples
+## the formula here 
+##W_new =  W_old - lr * (A2)
+## 

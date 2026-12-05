@@ -33,6 +33,7 @@ def sigmoid_derivative(x):
 # [[0.731, 0.269],
 #  [0.731, 0.269],
 #  [0.047, 0.953]]
+
 def softmax(x):
     x= np.array(x)
     A  =  np.exp(x-np.max(x, axis=1,keepdims=True))
