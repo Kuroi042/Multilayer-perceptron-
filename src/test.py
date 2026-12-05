@@ -89,4 +89,19 @@ CCEntropy(p, t)
 #  bit not any gredient we use the Batch Gradient Descent for all samples
 ## the formula here 
 ##W_new =  W_old - lr * (A2)
-## 
+## big things happend , well first 
+## W_new =  W_old - lr * (A2) its not the easy  we have a lot of things to add 
+##Wnew2 =  W2old - Lr *Dw2 
+## Dw2 === weight gradient
+###############A1 is the layer before activation softmax
+################CCE must recieve A2 , the softmax prediction(455,2)
+###############
+## but this shit shit not over yet , after mulitple line of mathematicall experssions
+## we get Dw2 = Atranpose @ Dz2
+# and Dz2 =  A2 -Traget /NUMBER OF SAMPLE 455
+# THE COMPLETE process is  
+# Calculate dZ2.
+# Calculate dW2.
+# 1. Update W2 
+# and no extra decision by 455 when calculating Dw2
+# and same thing for the bias B2new  =  B2old -Lr *db2

@@ -55,6 +55,7 @@ Z , A= layer0.forward(x_train_)
 print(f"A0 {A.shape} , z: {Z.shape}")
 
 layer1 = Layer(20,10)
+#
 Z , A1= layer1.forward(A) #use A output as input in te net forwad because is the 
 ####new input 
 print(f"A1 {A1.shape} , z: {Z.shape}")
@@ -71,7 +72,7 @@ L =layer2.CCEntropy(A2,y_train)
 print(f"L: {L}")
 dz2 = (A2-Target)/455 ##A-Traget/455 its  === Dz2  --> the The output error:
 print(f"dz2 shape {dz2.shape}")
-print(f"AT {A1.transpose().shape}")
+print(f"AT {A1.transpose().shape}")# we use A1 output before softmax
 Dw2 = A1.transpose() @ dz2 # AT1 @ Dz2--->The weight gradient
 print(f"Dw2 {Dw2.shape}")
 # A1 → (455, 10)
