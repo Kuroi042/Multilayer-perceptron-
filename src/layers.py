@@ -64,23 +64,25 @@ layer2 = Layer(10,2,activation="softmax")
 Z , A2= layer2.forward(A1)
 # print(f"A2 {A.shape} , z: {Z.shape}")
 Target = np.eye(2)[y_train]
-# dW2 = A1ᵀ @ dZ2
-# dZ2 = (A2 - Y) / 455
-# dW2 = A1ᵀ @ (A2 - Y) / 455
 print(y_train.shape)
 print(f"A1 shape {A1.shape}")
 print(f"Target shape {Target.shape}")
 L =layer2.CCEntropy(A2,y_train) ##* we will need it later in the training History
-print(f"L: {L}") 
 dz2 = (A2-Target)/455 ##A-Traget/455 its  === Dz2  --> the The output error:
 print(f"dz2 shape {dz2.shape}")
 print(f"AT {A1.transpose().shape}")# we use A1 output before softmax #*A1ᵀ
-Dw2 = A1.transpose() @ dz2 # dW2 = A1ᵀ @ dZ2
+Dw2 = A1.transpose() @ dz2 # dW2 = A1ᵀ @ dZ2 , multiply by the input A2
 print(f"Dw2 {Dw2.shape}")
+###*calculating the baises db2
+#* blame = input × mistake   1*dz2
+db2 = np.sum(dz2, axis=0, keepdims=True)## we sum the errors of all 455 samples , for each neurons
 
-
-
-
+print(db2.shape)
+print(f"bias = {layer2._bias.shape} weights {layer2._weights.shape}")
+##lets calculate the new weights W2 and new Bias B2
+Wnew =  layer2._weights - 0.01 * Dw2
+Bnew  =  layer2._bias - 0.01*db2
+print(f"Bnew {Bnew} Wnew {Wnew}")
 
 
 

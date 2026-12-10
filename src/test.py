@@ -115,6 +115,11 @@ CCEntropy(p, t)
 #*A2 -Y =  the mistake [0.7 - 1, 0.3 - 0] = [-0.3, +0.3]
 ###* we read class 0 should go uo by 0.3 , class 1 should go down by 0.3
 ###*dW2 = A1ᵀ @ (A2 - Y) / 455 total of sample "average mistake"
+####* we use A1 to connect the value from  one neurons in the layer 1 to the neuron int he layer 2
+#####* so to calculate the weights contibuted to the error we need :
+########*the input it receive A1
+##*@  And
+########* the error at its destination Dz2 === (A2 - Y) / 455 
 ######*So dZ2 = the average mistake of the output layer. Shape: (455, 2), one row per sample.
 ########* We hand out blame to each weight depending on how active its input was (A1ᵀ @)
 #####*The result dW2 is the advice used in W2 = W2 - lr * dW2.
@@ -144,9 +149,16 @@ CCEntropy(p, t)
 
 
 
+#*BD2  db2 is the derivative (gradient) of the loss with respect to the bias
+#*how much the loss changes if the bias changes a little.
+#* blame = input × mistake
 
-
-
+#** For a normal weight: blame = A1 × dz2
+#** For the bias: the input is 1, so blame = 1 × dz2 = dz
+#thats why 2 appears in db2
+##**payy attention!!
+# we have blame = input*mistake
+### for a normal  weight blam  =  A1 *Dz2 , A1 is the predicted values
 
 # The formula for dW2
 # dW2 = A1ᵀ @ dZ2
