@@ -68,6 +68,7 @@ print(y_train.shape)
 print(f"A1 shape {A1.shape}")
 print(f"Target shape {Target.shape}")
 L =layer2.CCEntropy(A2,y_train) ##* we will need it later in the training History
+print(f"Loss {L}")
 dz2 = (A2-Target)/455 ##A-Traget/455 its  === Dz2  --> the The output error:
 print(f"dz2 shape {dz2.shape}")
 print(f"AT {A1.transpose().shape}")# we use A1 output before softmax #*A1ᵀ
@@ -82,7 +83,12 @@ print(f"bias = {layer2._bias.shape} weights {layer2._weights.shape}")
 ##lets calculate the new weights W2 and new Bias B2
 Wnew =  layer2._weights - 0.01 * Dw2
 Bnew  =  layer2._bias - 0.01*db2
-print(f"Bnew {Bnew} Wnew {Wnew}")
+layer2._bias = Bnew 
+layer2._weights =  Wnew  
+Z , A2= layer2.forward(A1)
+L =layer2.CCEntropy(A2,y_train) 
+# print(f"Bnew {Bnew} Wnew {Wnew}")
+print(f"Loss {L}")
 
 
 
