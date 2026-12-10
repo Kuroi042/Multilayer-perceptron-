@@ -85,14 +85,47 @@ CCEntropy(p, t)
 #here the loss tells us how wrong the model prediction are , then we use gredient to determine 
 #how to adjust the weights to reduce that loss Wnew =  Wold - (LR*Gredient) 
 ### Biig But | we need to get the average loss for all the samples, so we use 
-# W_new =  W_old -  lr * gredient
+##* W_new =  W_old -  lr * Gredient
 #  bit not any gredient we use the Batch Gradient Descent for all samples
+## * Explanation Batch GD looks all the 455 samples, average the error then take one step
+##* from gradient to Dw2  nothing changed , its just the name
+###*
+####################*Layer    weights        gredient
+####################*Layer0      W0            dw0
+####################*Layer1      W1            dw1
+####################*Layer2      W2            dw2
+##* Gredient is so vague so we needed to say which Layer's gredient
+##*So dw2 is the gredient that belongs to w2 same goes for Dw1 --> W2
+##*** Dw2 means "d" the change/slop of the LOSS "w2" with respect to the weights Layer2
+##dw2 is table of numbers , one number per weights in w2 and each number says
+##*- big positive number -->this weights is pushing the error up , so decrease it a lot
+###* small number near 0--> this weights barely matters , leave it alone
+###* Negative number --> this weights should go up
+
+##########* back to the batch gredient descent #############
+########* the dw2 address to the number of samples (445) 
+##########* its the average  advice of all 445 samples combined 
+
+###*dW2 = A1ᵀ @ dZ2 
+###*dZ2 = (A2 - Y) / 455 
+###################*dZ2 = (A2 - Y) / 455#############3
+###*how wrong the model was in each sample output
+#* A2:what the model predicted [0.7,0.8]
+#* Y: what was  true [1,0]
+#*A2 -Y =  the mistake [0.7 - 1, 0.3 - 0] = [-0.3, +0.3]
+###* we read class 0 should go uo by 0.3 , class 1 should go down by 0.3
+###*dW2 = A1ᵀ @ (A2 - Y) / 455 total of sample "average mistake"
+######*So dZ2 = the average mistake of the output layer. Shape: (455, 2), one row per sample.
+########* We hand out blame to each weight depending on how active its input was (A1ᵀ @)
+#####*The result dW2 is the advice used in W2 = W2 - lr * dW2.
+#  
 ## the formula here 
-##W_new =  W_old - lr * (A2)
+##W_new =  W_old - lr * dw2
+###* Explanation 
 ## big things happend , well first 
 ## W_new =  W_old - lr * (A2) its not the easy  we have a lot of things to add 
 ##Wnew2 =  W2old - Lr *Dw2 
-## Dw2 === weight gradient
+## Dw2 === weight gradient 
 ###############A1 is the layer before activation softmax
 ################CCE must recieve A2 , the softmax prediction(455,2)
 ###############
@@ -100,8 +133,34 @@ CCEntropy(p, t)
 ## we get Dw2 = Atranpose @ Dz2
 # and Dz2 =  A2 -Traget /NUMBER OF SAMPLE 455
 # THE COMPLETE process is  
-# Calculate dZ2.
-# Calculate dW2.
-# 1. Update W2 
+# Calculate dZ2. ##Output error
+# Calculate dW2. ##Weight gradient
+# Calculate bias gradient db2
+# 1. Update W2new  ## Update weights
+# 2.update the bias b2new
 # and no extra decision by 455 when calculating Dw2
 # and same thing for the bias B2new  =  B2old -Lr *db2
+
+
+
+
+
+
+
+
+# The formula for dW2
+# dW2 = A1ᵀ @ dZ2
+
+# where
+# dZ2 = (A2 - Y) / 455
+
+# Put together in one line:
+# dW2 = A1ᵀ @ (A2 - Y) / 455
+# What each piece is
+# Symbol	Meaning	Shape
+# A1	output of the previous layer (the input to layer 2)	(455, n)
+# A1ᵀ	A1 transposed	(n, 455)
+# A2	softmax predictions	(455, 2)
+# Y	true labels, one-hot (np.eye(2)[y_train])	(455, 2)
+# 455	number of samples, this is the "batch average"	
+# dW2	result, same shape as W2	(n, 2)

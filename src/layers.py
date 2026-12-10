@@ -64,17 +64,37 @@ layer2 = Layer(10,2,activation="softmax")
 Z , A2= layer2.forward(A1)
 # print(f"A2 {A.shape} , z: {Z.shape}")
 Target = np.eye(2)[y_train]
-
+# dW2 = A1ᵀ @ dZ2
+# dZ2 = (A2 - Y) / 455
+# dW2 = A1ᵀ @ (A2 - Y) / 455
 print(y_train.shape)
 print(f"A1 shape {A1.shape}")
 print(f"Target shape {Target.shape}")
-L =layer2.CCEntropy(A2,y_train)
-print(f"L: {L}")
+L =layer2.CCEntropy(A2,y_train) ##* we will need it later in the training History
+print(f"L: {L}") 
 dz2 = (A2-Target)/455 ##A-Traget/455 its  === Dz2  --> the The output error:
 print(f"dz2 shape {dz2.shape}")
-print(f"AT {A1.transpose().shape}")# we use A1 output before softmax
-Dw2 = A1.transpose() @ dz2 # AT1 @ Dz2--->The weight gradient
+print(f"AT {A1.transpose().shape}")# we use A1 output before softmax #*A1ᵀ
+Dw2 = A1.transpose() @ dz2 # dW2 = A1ᵀ @ dZ2
 print(f"Dw2 {Dw2.shape}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # A1 → (455, 10)
 # A2 → (455, 2)
 # dz2 → (455, 2)
