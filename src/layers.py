@@ -44,6 +44,7 @@ class Layer:
     def derived_sigmoid(self, A):
          return sigmoid_derivative(A)
 
+     
 layer0 = Layer(23,20)
 #newshape_input =  rng.standard_normal((100,30))100sample rows , 30 number feature cols 
 # newshape_input =  rng.standard_normal((100,30))
@@ -59,8 +60,19 @@ layer1 = Layer(20,10)
 Z , A1= layer1.forward(A) #use A output as input in te net forwad because is the 
 ####new input 
 print(f"A1 {A1.shape} , z: {Z.shape}")
-
+def createNetwork(Layers:list):
+     return Layers
+def forward_propagation(Layer, x_train_):
+    for i in Layer:
+        Z , A  =i.forward( x_train_)
+        print(f"Layerrrrr:{A.shape} {Z.shape}")
+        x_train_ = A
 layer2 = Layer(10,2,activation="softmax")
+Network = createNetwork([layer0,layer1, layer2])
+forward_propagation(Network, x_train_)
+#* x_train_ → Layer0 → A0 → Layer1 → A1 → Layer2 → A2
+
+print(f"past : {Network}")
 Z , A2= layer2.forward(A1)
 # print(f"A2 {A.shape} , z: {Z.shape}")
 Target = np.eye(2)[y_train]
