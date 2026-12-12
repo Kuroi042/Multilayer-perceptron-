@@ -27,24 +27,79 @@ class Layer:
         A = (self.sigmoid_act(Z)) if self.activation == "sigmoid" else softmax(Z)
         return Z , A
 
-    def CCEntropy(self, Predicted , Target):
-        save = np.clip(Predicted, 0.0000001, 1) #prevent calculating log(0)
-        # Target    = [1, 0]
-        # Predicted = [0.9, 0.1]
-        # [1,0]*[log(0.9),log(0.1)] = [log(0.9),0 ]
-        #see test.py 
-        Target = np.eye(2)[Target]
-        loss = Target * np.log(save)
-        loss = -1 * (np.sum(loss, axis=1))      
-        loss =  np.mean(loss)
-        return loss
+    # def CCEntropy(self, Predicted , Target):
+    #     save = np.clip(Predicted, 0.0000001, 1) #prevent calculating log(0)
+    #     # Target    = [1, 0]
+    #     # Predicted = [0.9, 0.1]
+    #     # [1,0]*[log(0.9),log(0.1)] = [log(0.9),0 ]
+    #     #see test.py 
+    #     Target = np.eye(2)[Target]
+    #     loss = Target * np.log(save)
+    #     loss = -1 * (np.sum(loss, axis=1))      
+    #     loss =  np.mean(loss)
+    #     return loss
             
     def sigmoid_act(self,z):
             return sigmoid(z)
     def derived_sigmoid(self, A):
          return sigmoid_derivative(A)
 
-     
+    
+class Model:
+    def __init__(self):
+         pass
+    def createNetwork(self,Layers:list):
+        self.network =  Layers
+        return self.network
+    def forward_propagation(self ,x_train_):
+        Activation=[]
+        weighted_sum = []
+        for i in self.network:
+            Z , A  =i.forward( x_train_)
+            Activation.append(A)
+            weighted_sum.append(Z)
+            # print(f"Layerrrrr:{A.shape} {Z.shape}")
+            # print(a)
+            x_train_ = A
+        return weighted_sum , Activation
+    
+    def compute_loss(self, A2 , y_train):
+        save = np.clip(A2, 0.0000001, 1) #prevent calculating log(0)
+        # Target    = [1, 0]
+        # Predicted = [0.9, 0.1]
+        # [1,0]*[log(0.9),log(0.1)] = [log(0.9),0 ]
+        #see test.py 
+        Target = np.eye(2)[y_train]
+        loss = Target * np.log(save)
+        loss = -1 * (np.sum(loss, axis=1))      
+        loss =  np.mean(loss)
+        print(loss)
+        return loss
+    
+    def backward_propagation(self, A, Z,y_train):
+        
+        Target,N = np.eye(2)[y_train],455
+        i  = len(self.network)-1
+        # dw , dz = [],[]
+        for L in reversed(self.network):
+            #weights
+            if  i == len(self.network)-1:
+                dz[i] = (A[i]-Target)/N
+                dw[i] = A[i-1].transpose() @ dz[i] #we use the previews A
+            else :
+                dz[i] = dz[i+1]@L[i].L.transpose()*sigmoid_derivative(A[i])
+            print(f"Dw[i] {dw[i].shape}")
+            #biase
+            db2 = np.sum(dz[i], axis=0, keepdims=True)
+            print(db2.shape)
+            Wnew =  L._weights - 0.01 * dw[i]
+            Bnew  =  L._bias - 0.01*db2
+            print(f"Wnew {Wnew} ||| Bnew {Bnew}")
+            i -=1
+    
+
+
+
 layer0 = Layer(23,20)
 #newshape_input =  rng.standard_normal((100,30))100sample rows , 30 number feature cols 
 # newshape_input =  rng.standard_normal((100,30))
@@ -52,65 +107,56 @@ layer0 = Layer(23,20)
 newshape_input =  rng.standard_normal((100,30))
 # print(newshape_input.shape)
 #remmebre Z  = is the sigmoid output of AA 
-Z , A= layer0.forward(x_train_)
-print(f"A0 {A.shape} , z: {Z.shape}")
+# Z , A= layer0.forward(x_train_)
+# print(f"A0 {A.shape} , z: {Z.shape}")
 
 layer1 = Layer(20,10)
 #
-Z , A1= layer1.forward(A) #use A output as input in te net forwad because is the 
+# Z , A1= layer1.forward(A) #use A output as input in te net forwad because is the 
 ####new input 
-print(f"A1 {A1.shape} , z: {Z.shape}")
-def createNetwork(Layers:list):
-     return Layers
-def forward_propagation(Layer, x_train_):
-    Activation=[]
-    weighted_sum = []
-    for i in Layer:
-        Z , A  =i.forward( x_train_)
-        Activation.append(A)
-        weighted_sum.append(Z)
-        print(f"Layerrrrr:{A.shape} {Z.shape}")
-        # print(a)
-        x_train_ = A
-    return weighted_sum , Activation
+# print(f"A1 {A1.shape} , z: {Z.shape}")
+# def createNetwork(Layers:list):
+#      return Layers
+
 layer2 = Layer(10,2,activation="softmax")
-Network = createNetwork([layer0,layer1, layer2])
-z,a = forward_propagation(Network, x_train_)
-#* x_train_ → Layer0 → A0 → Layer1 → A1 → Layer2 → A2
-print(f"len  = {len(z)}")
-print(f"len activ : {len(a)}")
-print(f"weighted_sum[2].shape : {z[2].shape}")
-print(f"activation[2].shape : {(a[2].shape)}")
+# Z , A2= layer2.forward(A1)
 
-print(f"past : {Network}")
-Z , A2= layer2.forward(A1)
-# print(f"A2 {A.shape} , z: {Z.shape}")
-Target = np.eye(2)[y_train]
-print(y_train.shape)
-print(f"A1 shape {A1.shape}")
-print(f"Target shape {Target.shape}")
-L =layer2.CCEntropy(A2,y_train) ##* we will need it later in the training History
-print(f"Loss {L}")
-dz2 = (A2-Target)/455 ##A-Traget/455 its  === Dz2  --> the The output error:
-print(f"dz2 shape {dz2.shape}")
-print(f"AT {A1.transpose().shape}")# we use A1 output before softmax #*A1ᵀ
-Dw2 = A1.transpose() @ dz2 # dW2 = A1ᵀ @ dZ2 , multiply by the input A2
-print(f"Dw2 {Dw2.shape}")
-###*calculating the baises db2
-#* blame = input × mistake   1*dz2
-db2 = np.sum(dz2, axis=0, keepdims=True)## we sum the errors of all 455 samples , for each neurons
+model = Model()
+model.createNetwork([layer0,layer1, layer2])
+print(len(model.network))
+z , a = model.forward_propagation(x_train_)
+model.compute_loss(a[-1], y_train)
+model.backward_propagation(a,z,y_train)
 
-print(db2.shape)
-print(f"bias = {layer2._bias.shape} weights {layer2._weights.shape}")
-##lets calculate the new weights W2 and new Bias B2
-Wnew =  layer2._weights - 0.01 * Dw2
-Bnew  =  layer2._bias - 0.01*db2
-layer2._bias = Bnew 
-layer2._weights =  Wnew  
-Z , A2= layer2.forward(A1)
-L =layer2.CCEntropy(A2,y_train) 
-# print(f"Bnew {Bnew} Wnew {Wnew}")
-print(f"Loss {L}")
+
+
+
+# Target = np.eye(2)[y_train]
+# print(y_train.shape)
+# print(f"A1 shape {A1.shape}")
+# print(f"Target shape {Target.shape}")
+# L =layer2.CCEntropy(A2,y_train) ##* we will need it later in the training History
+# print(f"Loss {L}")
+# dz2 = (A2-Target)/455 ##A-Traget/455 its  === Dz2  --> the The output error:
+# print(f"dz2 shape {dz2.shape}")
+# print(f"AT {A1.transpose().shape}")# we use A1 output before softmax #*A1ᵀ
+# Dw2 = A1.transpose() @ dz2 # dW2 = A1ᵀ @ dZ2 , multiply by the input A2
+# print(f"Dw2 {Dw2.shape}")
+# ###*calculating the baises db2
+# #* blame = input × mistake   1*dz2
+# db2 = np.sum(dz2, axis=0, keepdims=True)## we sum the errors of all 455 samples , for each neurons
+
+# print(db2.shape)
+# print(f"bias = {layer2._bias.shape} weights {layer2._weights.shape}")
+# ##lets calculate the new weights W2 and new Bias B2
+# Wnew =  layer2._weights - 0.01 * Dw2
+# Bnew  =  layer2._bias - 0.01*db2
+# layer2._bias = Bnew 
+# layer2._weights =  Wnew  
+# Z , A2= layer2.forward(A1)
+# L =layer2.CCEntropy(A2,y_train) 
+# # print(f"Bnew {Bnew} Wnew {Wnew}")
+# print(f"Loss {L}")
 
 
 
