@@ -63,14 +63,24 @@ print(f"A1 {A1.shape} , z: {Z.shape}")
 def createNetwork(Layers:list):
      return Layers
 def forward_propagation(Layer, x_train_):
+    Activation=[]
+    weighted_sum = []
     for i in Layer:
         Z , A  =i.forward( x_train_)
+        Activation.append(A)
+        weighted_sum.append(Z)
         print(f"Layerrrrr:{A.shape} {Z.shape}")
+        # print(a)
         x_train_ = A
+    return weighted_sum , Activation
 layer2 = Layer(10,2,activation="softmax")
 Network = createNetwork([layer0,layer1, layer2])
-forward_propagation(Network, x_train_)
+z,a = forward_propagation(Network, x_train_)
 #* x_train_ → Layer0 → A0 → Layer1 → A1 → Layer2 → A2
+print(f"len  = {len(z)}")
+print(f"len activ : {len(a)}")
+print(f"weighted_sum[2].shape : {z[2].shape}")
+print(f"activation[2].shape : {(a[2].shape)}")
 
 print(f"past : {Network}")
 Z , A2= layer2.forward(A1)
